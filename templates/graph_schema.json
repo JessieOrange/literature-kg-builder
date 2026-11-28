@@ -1,0 +1,67 @@
+{
+  "$comment": "literature-kg-builder 默认 result.json 与 graph schema。若评测环境提供 execution-contract，以其 output_contract 为准；本文件作为缺省回退。",
+  "case_id": "string（来自 /input/case.json，必填）",
+  "status": "success | partial | failed",
+  "task_type": "literature_knowledge_graph",
+  "corpus": {
+    "papers": [
+      {
+        "source_id": "primary | secondary",
+        "doi": "DOI",
+        "title": "标题",
+        "authors": ["作者"],
+        "license": "许可证",
+        "source_hash": "来源哈希"
+      }
+    ]
+  },
+  "graph": {
+    "nodes": [
+      {
+        "node_id": "n001",
+        "name": "原文表述",
+        "canonical_name": "规范名",
+        "type": "researcher | material | method | task | metric | conclusion",
+        "source_id": "primary",
+        "paragraph_id": "JATS 段落 ID（非 PDF 页码）",
+        "quote": "原文短引",
+        "evidence_strength": "direct | reported | inferred"
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "e001",
+        "source_node": "n001",
+        "target_node": "n002",
+        "relation": "uses | compares | outperforms | supports | contradicts | applies_to | reports | evaluates",
+        "direction": "n001 -> n002",
+        "conditions": "适用条件或限定（可空）",
+        "source_id": "primary",
+        "paragraph_id": "JATS 段落 ID",
+        "quote": "原文短引",
+        "evidence_strength": "direct"
+      }
+    ]
+  },
+  "alignment": {
+    "merged": [
+      { "merged_into": "n001", "merged_node_ids": ["n001", "n003"], "basis": "同义缩写/全称简称", "justification": "依据" }
+    ],
+    "conflicts": [
+      { "node_ids": ["n005", "n006"], "reason": "同名不同对象/条件不同", "note": "不得合并的说明" }
+    ]
+  },
+  "queries": [
+    {
+      "query": "查询语句",
+      "result_nodes": ["n001"],
+      "result_edges": ["e001"],
+      "evidence": [{"source_id": "primary", "paragraph_id": "JATS 段落 ID", "quote": "原文短引"}]
+    }
+  ],
+  "uncertainty": {
+    "$comment": "未报告、无法判断、证据不足、源内冲突，逐条列出",
+    "items": []
+  },
+  "change_log": []
+}
